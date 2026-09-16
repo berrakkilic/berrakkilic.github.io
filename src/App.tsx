@@ -815,7 +815,7 @@ function Hero() {
             marginBottom: 40,
             maxWidth: 480,
           }}>
-            Hi! I&apos;m Berrak, a computer science student at TUM. Through my studies and projects, I'm cultivating a designer&apos;s eye & a developer&apos;s mind.
+            Hi! I&apos;m Berrak, a computer science student at TUM and an intern at BMW. Through my studies and projects, I'm cultivating a designer&apos;s eye & a developer&apos;s mind.
           </p>
 
           <div style={{ display: "flex", gap: 16, flexWrap: "wrap", alignItems: "center" }}>
