@@ -1216,13 +1216,13 @@ function About() {
 
         <div style={{ paddingTop: 4 }}>
           <p style={{ fontFamily: "var(--font-sans)", fontSize: "1.0625rem", lineHeight: 1.75, color: C.ink, marginBottom: 24 }}>
-            I&apos;m a 7th-semester Informatik student at the Technical University of Munich, focusing on UI/UX design and frontend development. My work connects interface design in Figma, implementation in React, and evaluation through structured usability experiments.
+            I&apos;m a 7th-semester Informatics student at the Technical University of Munich, focusing on UI/UX design and frontend development. My work connects interface design in Figma, implementation in Typescript and evaluation through structured usability experiments.
           </p>
           <p style={{ fontFamily: "var(--font-sans)", fontSize: "1.0625rem", lineHeight: 1.75, color: C.muted, marginBottom: 24 }}>
             I&apos;ve worked as a teaching assistant for first year students in computer architecture, which taught me to explain complex ideas clearly. Additionally, my experience in software engineering has shaped how I approach technical problems and evaluate my own implementations.
           </p>
           <p style={{ fontFamily: "var(--font-sans)", fontSize: "1.0625rem", lineHeight: 1.75, color: C.muted }}>
-            I find the space between design and engineering the most exciting place to work on: where visual decisions have consequences for user experience. Accessible and intuitive interfaces are the result of careful design, thoughtful implementation, and rigorous evaluation.
+            I find the space between design and engineering the most exciting place to work on: where visual decisions have consequences for user experience. Accessible and intuitive interfaces are the result of careful design, thoughtful implementation and rigorous evaluation.
           </p>
         </div>
       </div>
