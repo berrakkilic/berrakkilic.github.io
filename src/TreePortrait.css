@@ -150,29 +150,32 @@
 }
 
 @media (max-width: 1023px) {
-  .portrait-hero { min-height: 0; }
+  .portrait-hero { min-height: 0; padding-bottom: 0 !important; }
   .portrait-hero .hero-grid { grid-template-columns: 1fr !important; gap: 36px !important; }
 
   .tree-portrait {
     position: relative;
     inset: auto;
-    width: 100%;
-    overflow: visible;
-    padding: 16px 0 8px;
-  }
-
-  .tree-portrait__tree,
-  .tree-portrait__navigation,
-  .portrait-swing__cords {
-    display: none;
+    width: min(100%, 520px);
+    aspect-ratio: 680 / 800;
+    margin: 0 auto;
+    overflow: hidden;
   }
 
   .portrait-swing {
-    position: relative;
-    inset: auto;
-    width: min(280px, 82%);
-    margin: 0 auto;
-    transform: rotate(2deg);
+    top: 23%;
+    left: 25%;
+    width: min(52%, 280px);
+    margin: 0;
+  }
+
+  .portrait-swing__cords {
+    display: flex;
+  }
+
+  .tree-portrait__tree,
+  .tree-portrait__navigation {
+    display: block;
   }
 }
 

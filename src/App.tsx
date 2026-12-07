@@ -794,7 +794,7 @@ function Hero() {
 
           <h1 style={{
             fontFamily: "var(--font-serif)",
-            fontSize: "clamp(2.5rem, 5vw, 4rem)",
+            fontSize: "clamp(2.125rem, 5vw, 4rem)",
             fontWeight: 600,
             lineHeight: 1.12,
             color: C.ink,
@@ -802,9 +802,9 @@ function Hero() {
             letterSpacing: "-0.02em",
           }}>
             I bring design and code together to make digital experiences{" "}
-            <em style={{ color: C.rose, fontStyle: "italic" }}>intuitive</em>{" "}
+            <span style={{ color: C.rose }}>intuitive</span>{" "}
             and{" "}
-            <em style={{ color: C.rose, fontStyle: "italic" }}>joyful.</em>
+            <span style={{ color: C.rose }}>joyful.</span>
           </h1>
 
           <p style={{
@@ -1170,7 +1170,7 @@ function Portfolio() {
               }}
             >
               Selected{" "}
-              <em style={{ color: C.rose, fontStyle: "italic" }}>projects</em>
+              <span style={{ color: C.rose }}>projects</span>
             </h2>
           </div>
 
@@ -1210,7 +1210,7 @@ function About() {
             style={{ fontFamily: "var(--font-serif)", fontSize: "clamp(2rem, 3.5vw, 2.75rem)", fontWeight: 600, color: C.ink, letterSpacing: "-0.02em", lineHeight: 1.15 }}
           >
             Design and code,{" "}
-            <em style={{ color: C.rose, fontStyle: "italic" }}>together.</em>
+            <span style={{ color: C.rose }}>together.</span>
           </h2>
         </div>
 
@@ -1258,8 +1258,7 @@ function CV() {
             id="cv-heading"
             style={{ fontFamily: "var(--font-serif)", fontSize: "clamp(2rem, 4vw, 3rem)", fontWeight: 600, color: C.ink, letterSpacing: "-0.02em" }}
           >
-            Background,{" "}
-            <em style={{ color: C.rose, fontStyle: "italic" }}>briefly.</em>
+            Background, briefly.
           </h2>
         </div>
 
