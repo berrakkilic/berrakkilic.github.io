@@ -1,7 +1,17 @@
 .portrait-hero {
   position: relative;
   min-height: 760px;
+  padding: 120px 24px 96px;
   isolation: isolate;
+}
+
+.portrait-hero .hero-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  gap: 64px;
+  max-width: 1184px;
+  margin: 0 auto;
 }
 
 .portrait-hero .hero-grid > :first-child {
@@ -150,8 +160,8 @@
 }
 
 @media (max-width: 1023px) {
-  .portrait-hero { min-height: 0; padding-bottom: 0 !important; }
-  .portrait-hero .hero-grid { grid-template-columns: 1fr !important; gap: 36px !important; }
+  .portrait-hero { min-height: 0; padding-bottom: 0; }
+  .portrait-hero .hero-grid { grid-template-columns: 1fr; gap: 36px; }
 
   .tree-portrait {
     position: relative;

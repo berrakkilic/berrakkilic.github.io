@@ -318,7 +318,6 @@ function ProjectModal({ project, onClose }: { project: Project; onClose: () => v
           zIndex: 10,
           backgroundColor: C.ivory,
           borderBottom: `1px solid ${C.border}`,
-          padding: "20px 40px",
           display: "flex",
           alignItems: "center",
           justifyContent: "space-between",
@@ -350,21 +349,18 @@ function ProjectModal({ project, onClose }: { project: Project; onClose: () => v
           <button
             onClick={onClose}
             aria-label="Close project detail"
+            className="project-modal-close"
             style={{
               flexShrink: 0,
-              width: 40,
-              height: 40,
+              width: 44,
+              height: 44,
               borderRadius: "50%",
               border: `1px solid ${C.border}`,
-              backgroundColor: "transparent",
               cursor: "pointer",
               display: "flex",
               alignItems: "center",
               justifyContent: "center",
-              transition: "background-color 0.15s",
             }}
-            onMouseEnter={(e) => ((e.currentTarget as HTMLButtonElement).style.backgroundColor = C.blush)}
-            onMouseLeave={(e) => ((e.currentTarget as HTMLButtonElement).style.backgroundColor = "transparent")}
           >
             <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true">
               <path d="M1 1l12 12M13 1L1 13" stroke={C.ink} strokeWidth="1.5" strokeLinecap="round" />
@@ -373,7 +369,7 @@ function ProjectModal({ project, onClose }: { project: Project; onClose: () => v
         </div>
 
         {/* body */}
-        <div className="project-detail-body" style={{ padding: "40px 40px 64px" }}>
+        <div className="project-detail-body">
           {/* tools */}
           <div style={{ display: "flex", gap: 8, flexWrap: "wrap", marginBottom: 16 }}>
             {project.tools.map((t) => (
@@ -450,10 +446,6 @@ function ProjectModal({ project, onClose }: { project: Project; onClose: () => v
             <div style={{ display: "flex", flexDirection: "column", gap: 0 }}>
               {project.detail.process.map((step, i) => (
                 <div key={step.phase} className="project-process-step" style={{
-                  display: "grid",
-                  gridTemplateColumns: "120px 1fr",
-                  gap: 24,
-                  padding: "16px 0",
                   borderBottom: i < project.detail.process.length - 1 ? `1px solid ${C.border}` : "none",
                 }}>
                   <div style={{ display: "flex", alignItems: "flex-start", gap: 10 }}>
@@ -658,12 +650,11 @@ function Nav() {
 
         <nav aria-label="Main navigation" className={`header-navigation${showHeaderLinks ? " header-navigation--visible" : ""}`}>
           <ul
-            style={{ display: "flex", gap: 36, listStyle: "none", margin: 0, padding: 0 }}
-            className="hidden-mobile"
+            className="hidden-mobile main-navigation-links"
           >
             {links.map((l) => (
               <li key={l.href}>
-                <a href={l.href} style={navLinkStyle}>
+                <a href={l.href} className="nav-link">
                   {l.label}
                 </a>
               </li>
@@ -681,9 +672,12 @@ function Nav() {
             border: "none",
             cursor: "pointer",
             padding: 8,
-            display: "none",
             flexDirection: "column",
+            alignItems: "center",
+            justifyContent: "center",
             gap: 5,
+            width: 44,
+            height: 44,
           }}
           className="show-mobile"
         >
@@ -731,17 +725,6 @@ function Nav() {
   );
 }
 
-const navLinkStyle: React.CSSProperties = {
-  fontFamily: "var(--font-sans)",
-  fontSize: "0.875rem",
-  fontWeight: 500,
-  color: C.muted,
-  textDecoration: "none",
-  letterSpacing: "0.04em",
-  textTransform: "uppercase" as const,
-  transition: "color 0.2s",
-};
-
 function hamburgerLine(open: boolean, idx: number): React.CSSProperties {
   return {
     display: "block",
@@ -765,20 +748,9 @@ function Hero() {
   return (
     <section
       className="portrait-hero"
-      style={{ paddingTop: 120, paddingBottom: 96, paddingLeft: 24, paddingRight: 24 }}
       aria-label="Introduction"
     >
-      <div
-        style={{
-          maxWidth: 1184,
-          margin: "0 auto",
-          display: "grid",
-          gridTemplateColumns: "1fr 1fr",
-          gap: 64,
-          alignItems: "center",
-        }}
-        className="hero-grid"
-      >
+      <div className="hero-grid">
         <div>
           <p style={{
             fontFamily: "var(--font-sans)",
@@ -821,45 +793,13 @@ function Hero() {
           <div style={{ display: "flex", gap: 16, flexWrap: "wrap", alignItems: "center" }}>
             <a
               href="#portfolio"
-              style={{
-                display: "inline-block",
-                backgroundColor: C.plum,
-                color: "#fff",
-                fontFamily: "var(--font-sans)",
-                fontSize: "0.875rem",
-                fontWeight: 500,
-                letterSpacing: "0.04em",
-                padding: "13px 28px",
-                textDecoration: "none",
-                border: `1px solid ${C.plum}`,
-                transition: "background-color 0.2s, border-color 0.2s",
-              }}
-              onMouseEnter={(e) => {
-                (e.currentTarget as HTMLAnchorElement).style.backgroundColor = C.plumDark;
-                (e.currentTarget as HTMLAnchorElement).style.borderColor = C.plumDark;
-              }}
-              onMouseLeave={(e) => {
-                (e.currentTarget as HTMLAnchorElement).style.backgroundColor = C.plum;
-                (e.currentTarget as HTMLAnchorElement).style.borderColor = C.plum;
-              }}
+              className="hero-cta hero-cta--primary"
             >
               Explore my work
             </a>
             <a
               href="#cv"
-              style={{
-                fontFamily: "var(--font-sans)",
-                fontSize: "0.875rem",
-                fontWeight: 500,
-                color: C.plum,
-                textDecoration: "none",
-                letterSpacing: "0.04em",
-                borderBottom: `1px solid ${C.rose}`,
-                paddingBottom: 2,
-                transition: "color 0.2s",
-              }}
-              onMouseEnter={(e) => ((e.currentTarget as HTMLAnchorElement).style.color = C.rose)}
-              onMouseLeave={(e) => ((e.currentTarget as HTMLAnchorElement).style.color = C.plum)}
+              className="hero-cta hero-cta--secondary"
             >
               View my CV
             </a>
@@ -881,30 +821,14 @@ function ProjectCard({
   onOpen: () => void;
 }) {
   const [expanded, setExpanded] = useState(false);
-  const [hovered, setHovered] = useState(false);
 
   return (
-    <article
-      style={{
-        border: `1px solid ${C.border}`,
-        backgroundColor: C.ivory,
-        display: "flex",
-        flexDirection: "column",
-      }}
-    >
+    <article className="project-card">
       {/* clickable cover */}
       <button
         onClick={onOpen}
-        onMouseEnter={() => setHovered(true)}
-        onMouseLeave={() => setHovered(false)}
         aria-label={`Open ${project.title} detail view`}
         className="project-cover-button"
-        style={{
-          all: "unset",
-          cursor: "pointer",
-          display: "block",
-          position: "relative",
-        }}
       >
         <div
           style={{
@@ -943,14 +867,7 @@ function ProjectCard({
             opacity: 0.4,
           }} />
 
-          {/* hover overlay */}
-          <div style={{
-            position: "absolute",
-            inset: 0,
-            backgroundColor: C.plum,
-            opacity: hovered ? 0.06 : 0,
-            transition: "opacity 0.2s",
-          }} />
+          <div className="project-cover-overlay" />
 
           <p style={{
             position: "relative",
@@ -988,17 +905,7 @@ function ProjectCard({
           </>}
 
           {/* view detail hint */}
-          <div style={{
-            position: "absolute",
-            bottom: 16,
-            right: 16,
-            display: "flex",
-            alignItems: "center",
-            gap: 6,
-            opacity: hovered ? 1 : 0,
-            transform: hovered ? "translateY(0)" : "translateY(4px)",
-            transition: "opacity 0.2s, transform 0.2s",
-          }}>
+          <div className="project-cover-hint">
             <span style={{
               fontFamily: "var(--font-sans)",
               fontSize: "0.6875rem",
@@ -1175,7 +1082,6 @@ function Portfolio() {
           </div>
 
           <div
-            style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 32 }}
             className="project-grid"
           >
             {projects.map((p) => (
@@ -1200,7 +1106,7 @@ function About() {
       style={{ paddingTop: 96, paddingBottom: 96, paddingLeft: 24, paddingRight: 24 }}
       aria-labelledby="about-heading"
     >
-      <div style={{ maxWidth: 1184, margin: "0 auto", display: "grid", gridTemplateColumns: "5fr 7fr", gap: 80, alignItems: "start" }} className="about-grid">
+      <div className="about-grid">
         <div>
           <p style={{ fontFamily: "var(--font-sans)", fontSize: "0.75rem", fontWeight: 500, letterSpacing: "0.12em", textTransform: "uppercase", color: C.rose, marginBottom: 16 }}>
             About
@@ -1263,7 +1169,7 @@ function CV() {
           </h2>
         </div>
 
-        <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 64 }} className="cv-grid">
+        <div className="cv-grid">
           <div>
             <h3 style={{ fontFamily: "var(--font-sans)", fontSize: "0.75rem", fontWeight: 500, letterSpacing: "0.12em", textTransform: "uppercase", color: C.muted, marginBottom: 32, borderBottom: `1px solid ${C.border}`, paddingBottom: 12 }}>
               Selected Background
@@ -1314,9 +1220,7 @@ function Footer() {
           href="https://github.com/berrakkilic"
           target="_blank"
           rel="noopener noreferrer"
-          style={{ display: "flex", alignItems: "center", gap: 8, fontFamily: "var(--font-sans)", fontSize: "0.875rem", fontWeight: 500, color: C.muted, textDecoration: "none", transition: "color 0.2s" }}
-          onMouseEnter={(e) => ((e.currentTarget as HTMLAnchorElement).style.color = C.ink)}
-          onMouseLeave={(e) => ((e.currentTarget as HTMLAnchorElement).style.color = C.muted)}
+          className="footer-github-link"
           aria-label="Berrak Kilic on GitHub"
         >
           <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
@@ -1329,59 +1233,21 @@ function Footer() {
   );
 }
 
-// ─── responsive + animation styles ───────────────────────────────────────────
-const responsiveCSS = `
-  @keyframes slideInRight {
-    from { transform: translateX(40px); opacity: 0; }
-    to   { transform: translateX(0);    opacity: 1; }
-  }
-
-  @media (prefers-reduced-motion: reduce) {
-    @keyframes slideInRight {
-      from { opacity: 0; }
-      to   { opacity: 1; }
-    }
-  }
-
-  @media (max-width: 768px) {
-    .hero-grid    { grid-template-columns: 1fr !important; }
-    .project-grid { grid-template-columns: 1fr !important; }
-    .about-grid   { grid-template-columns: 1fr !important; gap: 32px !important; }
-    .cv-grid      { grid-template-columns: 1fr !important; gap: 48px !important; }
-    .hidden-mobile { display: none !important; }
-    .show-mobile   { display: flex !important; }
-  }
-  @media (min-width: 769px) {
-    .show-mobile  { display: none !important; }
-    .hidden-mobile { display: flex !important; }
-  }
-
-  a:focus-visible, button:focus-visible {
-    outline: 2px solid #8F4D64;
-    outline-offset: 3px;
-  }
-
-  ::selection {
-    background-color: #EEE1DD;
-    color: #35252D;
-  }
-`;
-
 // ─── App ──────────────────────────────────────────────────────────────────────
 export default function App() {
   return (
-    <>
-      <style>{responsiveCSS}</style>
-      <div style={{ minHeight: "100%", backgroundColor: "#F8F4EF" }}>
-        <Nav />
-        <main>
-          <Hero />
-          <Portfolio />
-          <About />
-          <CV />
-        </main>
-        <Footer />
-      </div>
-    </>
+    <div className="portfolio-app">
+      <a className="skip-link" href="#main-content">
+        Skip to main content
+      </a>
+      <Nav />
+      <main id="main-content" tabIndex={-1}>
+        <Hero />
+        <Portfolio />
+        <About />
+        <CV />
+      </main>
+      <Footer />
+    </div>
   );
 }

@@ -39,3 +39,27 @@ This project uses **Tailwind CSS v4** through the `@tailwindcss/vite` plugin con
 - Use double quotes for strings containing apostrophes (`"We're here to help"`), or escape them in single-quoted strings. An unescaped apostrophe in a single-quoted string breaks the build.
 - Ensure JSX tags are closed and braces are balanced.
 - Export components as default exports.
+- Keep changes focused, reuse existing components and styles, and avoid adding dependencies for small utilities.
+- Prefer React state and Tailwind/CSS for layout and responsive behavior over imperative DOM changes.
+- Handle asynchronous failures explicitly; do not silently swallow errors.
+
+## UI, accessibility, and responsive design
+
+- Keep each view focused, with a clear heading and primary action. Avoid repeating visible labels or explaining obvious behavior.
+- Use familiar controls, clear visual hierarchy, and consistent spacing and styles. Group related content and controls.
+- Use semantic elements, accessible names, keyboard-operable controls, and visible focus. Do not rely on color alone; maintain readable contrast and respect reduced-motion preferences.
+- Keep touch targets usable (around 44px where practical), and never make essential information available only on hover.
+- Check layouts at narrow and wide viewport sizes, including long text and labels.
+- Give interactive actions clear loading, success, empty, and error states; preserve user input when validation fails.
+
+## Performance and privacy
+
+- Measure before optimizing. Avoid unnecessary dependencies, startup work, network requests, and repeated rendering or layout calculations.
+- Optimize images; provide dimensions or aspect ratios to prevent layout shifts, and lazy-load offscreen images when appropriate.
+- Do not add analytics, tracking, or remote fonts, scripts, or media without a clear need. Prefer local assets and make external navigation explicit.
+- Keep browser storage minimal; never store secrets or sensitive information in client-side storage.
+
+## Validation
+
+- Run `npm run build` after source changes.
+- Verify UI changes in the running app at desktop and mobile widths, and check keyboard interaction when controls change.
