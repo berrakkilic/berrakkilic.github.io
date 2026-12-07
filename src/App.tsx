@@ -1233,16 +1233,17 @@ function About() {
 // ─── CV ───────────────────────────────────────────────────────────────────────
 function CV() {
   const background = [
-    { label: "Education", entries: ["B.Sc. Computer Science (in progress) — Technical University of Munich, 7th semester. \n Thesis: Qualitative Evaluation of Interactive Recommender Systems."] },
-    { label: "Software Engineering", entries: ["Embedded C++ development, debugging, and automated testing with GTest and Docker."] },
-    { label: "Teaching", entries: ["Teaching assistant for computer architecture and assembly programming. Took initiative to create online learning resources."] },
-    { label: "Visual Communication", entries: ["Digital and print design for a student organisation's marketing."] },
+    { label: "Education · 2023–Present", entries: ["B.Sc. Informatics — Technical University of Munich, 7th semester. \n Thesis: Qualitative Evaluation of Interactive Recommender Systems."] },
+    { label: "BMW Group · Oct 2026–Apr 2027", entries: ["Intern, Digitalization & User Experience. Improved portal performance, built end-to-end subpages, and aligned UI with UX standards."] },
+    { label: "AED Vantage · May–Sep 2025", entries: ["Working Student, Software Engineering. Embedded C++ development, debugging and automated testing with GTest and Docker."] },
+    { label: "Teaching · Oct 2024–Feb 2026", entries: ["Teaching assistant for computer architecture and assembly programming; maintained online learning resources."] },
+    { label: "IKOM e.V. · Marketing · 2023–2024", entries: ["Created digital and print designs for campus and social media campaigns."] },
   ];
 
   const skillGroups = [
     { label: "Design & Evaluation", items: "Figma, UI/UX design, agentic development, user research, usability experiments" },
-    { label: "Frontend", items: "React, TypeScript, JavaScript, HTML" },
-    { label: "Additional Technical", items: "Python, C/C++, Java, SQL, Unity, Git" },
+    { label: "Frontend", items: "TypeScript/JavaScript, React, HTML, CSS" },
+    { label: "Additional Technical", items: "Python, C/C++, Java, SQL, Unity, Git, Docker, TestGuide" },
     { label: "Languages", items: "English, German, Turkish" },
   ];
 
