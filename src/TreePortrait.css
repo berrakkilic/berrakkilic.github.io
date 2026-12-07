@@ -3,6 +3,7 @@
   min-height: 760px;
   padding: 120px 24px 96px;
   isolation: isolate;
+  overflow-x: clip;
 }
 
 .portrait-hero .hero-grid {
@@ -24,6 +25,8 @@
   inset: 0 0 -1px auto;
   width: min(48vw, 720px);
   overflow: clip;
+  perspective: 1000px;
+  perspective-origin: 50% 25%;
   pointer-events: none;
   z-index: 1;
 }
@@ -41,6 +44,71 @@
   left: 0;
   width: 100%;
   height: 14%;
+}
+
+.tree-portrait__rustling-leaves {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  color: #8F4D64;
+  opacity: 0.55;
+  pointer-events: none;
+}
+
+.tree-portrait__falling-leaf {
+  --leaf-sway: 32px;
+  --leaf-sway-mid: -22px;
+  --leaf-sway-end: 15px;
+  --leaf-fall-distance: 760px;
+  --leaf-fall-mid: 245px;
+  --leaf-fall-late: 520px;
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: leaf-fall 7.4s linear infinite;
+}
+
+.tree-portrait__falling-leaf--two {
+  --leaf-sway: -24px;
+  --leaf-sway-mid: 28px;
+  --leaf-sway-end: -12px;
+  animation-duration: 8.5s;
+  animation-delay: -3.1s;
+}
+
+.tree-portrait__falling-leaf--three {
+  --leaf-sway: 40px;
+  --leaf-sway-mid: -32px;
+  --leaf-sway-end: 20px;
+  animation-duration: 6.8s;
+  animation-delay: -4.7s;
+}
+
+.tree-portrait__falling-leaf--four {
+  --leaf-sway: -36px;
+  --leaf-sway-mid: 18px;
+  --leaf-sway-end: -24px;
+  animation-duration: 9s;
+  animation-delay: -6.2s;
+}
+
+.tree-portrait__falling-leaf-shape {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: leaf-flutter 0.7s ease-in-out infinite alternate;
+}
+
+@keyframes leaf-fall {
+  0% { transform: translate(0, 0) rotate(-12deg); opacity: 0; }
+  10% { opacity: 0.85; }
+  35% { transform: translate(var(--leaf-sway), var(--leaf-fall-mid)) rotate(115deg); opacity: 0.85; }
+  68% { transform: translate(var(--leaf-sway-mid), var(--leaf-fall-late)) rotate(250deg); opacity: 0.78; }
+  100% { transform: translate(var(--leaf-sway-end), var(--leaf-fall-distance)) rotate(400deg); opacity: 0; }
+}
+
+@keyframes leaf-flutter {
+  from { transform: rotate(-15deg) scaleX(0.82); }
+  to { transform: rotate(15deg) scaleX(1); }
 }
 
 .tree-leaf {
@@ -69,11 +137,16 @@
 .tree-leaf span {
   position: relative;
   z-index: 1;
+  width: 100%;
+  box-sizing: border-box;
   font-family: var(--font-sans);
-  font-size: clamp(0.875rem, 1.2vw, 1.0625rem);
+  font-size: clamp(0.75rem, 1.2vw, 1.0625rem);
   font-weight: 500;
   color: #35252D;
-  padding: 0 8px 4px;
+  line-height: 1.1;
+  text-align: center;
+  overflow-wrap: anywhere;
+  padding: 0 2px 4px;
 }
 
 .tree-leaf--portfolio { left: 2%; top: 0; }
@@ -97,7 +170,7 @@
   top: 23%;
   left: 25%;
   width: 44%;
-  transform: rotate(3deg);
+  transform: rotateX(var(--portrait-swing-angle, 0deg));
   transform-origin: 50% 0;
 }
 
@@ -163,12 +236,18 @@
   .portrait-hero { min-height: 0; padding-bottom: 0; }
   .portrait-hero .hero-grid { grid-template-columns: 1fr; gap: 36px; }
 
+  .tree-portrait__falling-leaf {
+    --leaf-fall-distance: 360px;
+    --leaf-fall-mid: 115px;
+    --leaf-fall-late: 245px;
+  }
+
   .tree-portrait {
     position: relative;
     inset: auto;
     width: min(100%, 520px);
     aspect-ratio: 680 / 800;
-    margin: 0 auto;
+    margin: 0 -24px 0 auto;
     overflow: hidden;
   }
 
@@ -193,4 +272,5 @@
   .tree-leaf svg { transition: none; }
   .tree-leaf:hover svg,
   .tree-leaf:focus-visible svg { transform: none; }
+  .tree-portrait__rustling-leaves { display: none; }
 }

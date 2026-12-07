@@ -1,3 +1,4 @@
+import { useEffect, useRef } from "react";
 import "./TreePortrait.css";
 import portraitUrl from "./assets/cv-soft.webp";
 import portraitSmallUrl from "./assets/cv-soft-560.webp";
@@ -9,7 +10,53 @@ const leaves = [
   { label: "CV", href: "#cv", position: "cv" },
 ];
 
-export default function TreePortrait({ colour }: { colour: string }) {
+export default function TreePortrait({
+  colour,
+  animationsEnabled,
+}: {
+  colour: string;
+  animationsEnabled: boolean;
+}) {
+  const swingRef = useRef<HTMLDivElement>(null);
+  const swingHovered = useRef(false);
+
+  useEffect(() => {
+    const swing = swingRef.current;
+    if (!swing) return;
+
+    if (!animationsEnabled) {
+      swing.style.setProperty("--portrait-swing-angle", "0deg");
+      return;
+    }
+
+    let frameId = 0;
+    let previousTime: number | null = null;
+    let phase = 0;
+    let speed = 1.4;
+    let amplitude = 3;
+
+    const animate = (time: number) => {
+      const delta = previousTime === null ? 0 : Math.min((time - previousTime) / 1000, 0.05);
+      previousTime = time;
+
+      const hovered = swingHovered.current;
+      const speedTarget = hovered ? 4.4 : 1.4;
+      const amplitudeTarget = hovered ? 20 : 3;
+      const speedResponse = hovered ? 0.3 : 0.55;
+      const amplitudeResponse = hovered ? 0.4 : 0.8;
+
+      speed += (speedTarget - speed) * (1 - Math.exp(-delta / speedResponse));
+      amplitude += (amplitudeTarget - amplitude) * (1 - Math.exp(-delta / amplitudeResponse));
+      phase += speed * delta;
+      swing.style.setProperty("--portrait-swing-angle", `${Math.sin(phase) * amplitude}deg`);
+
+      frameId = requestAnimationFrame(animate);
+    };
+
+    frameId = requestAnimationFrame(animate);
+    return () => cancelAnimationFrame(frameId);
+  }, [animationsEnabled]);
+
   return (
     <div className="tree-portrait" style={{ color: colour }}>
       <svg
@@ -34,6 +81,46 @@ export default function TreePortrait({ colour }: { colour: string }) {
         <path d="M 169 175 C 153 186 136 185 119 175 C 137 163 155 164 169 175 Z" />
       </svg>
 
+      {animationsEnabled && (
+        <svg
+          className="tree-portrait__rustling-leaves"
+          viewBox="0 0 680 800"
+          preserveAspectRatio="none"
+          fill="currentColor"
+          aria-hidden="true"
+          focusable="false"
+        >
+          <g transform="translate(165 185)">
+            <g className="tree-portrait__falling-leaf tree-portrait__falling-leaf--one">
+              <g className="tree-portrait__falling-leaf-shape">
+                <path d="M 0 9 C 9 -2 24 -3 34 6 C 26 18 10 21 0 9 Z" />
+              </g>
+            </g>
+          </g>
+          <g transform="translate(390 180)">
+            <g className="tree-portrait__falling-leaf tree-portrait__falling-leaf--two">
+              <g className="tree-portrait__falling-leaf-shape">
+                <path d="M 0 9 C 9 -2 24 -3 34 6 C 26 18 10 21 0 9 Z" />
+              </g>
+            </g>
+          </g>
+          <g transform="translate(545 235)">
+            <g className="tree-portrait__falling-leaf tree-portrait__falling-leaf--three">
+              <g className="tree-portrait__falling-leaf-shape">
+                <path d="M 0 9 C 9 -2 24 -3 34 6 C 26 18 10 21 0 9 Z" />
+              </g>
+            </g>
+          </g>
+          <g transform="translate(625 315)">
+            <g className="tree-portrait__falling-leaf tree-portrait__falling-leaf--four">
+              <g className="tree-portrait__falling-leaf-shape">
+                <path d="M 0 9 C 9 -2 24 -3 34 6 C 26 18 10 21 0 9 Z" />
+              </g>
+            </g>
+          </g>
+        </svg>
+      )}
+
       <nav
         id="tree-navigation"
         className="tree-portrait__navigation"
@@ -53,12 +140,20 @@ export default function TreePortrait({ colour }: { colour: string }) {
         ))}
       </nav>
 
-      <div className="portrait-swing">
+      <div ref={swingRef} className="portrait-swing">
         <div className="portrait-swing__cords" aria-hidden="true">
           <span />
           <span />
         </div>
-        <figure className="portrait-swing__frame">
+        <figure
+          className="portrait-swing__frame"
+          onPointerEnter={() => {
+            swingHovered.current = true;
+          }}
+          onPointerLeave={() => {
+            swingHovered.current = false;
+          }}
+        >
           <img
             src={portraitUrl}
             srcSet={`${portraitSmallUrl} 560w, ${portraitMediumUrl} 960w, ${portraitUrl} 1254w`}

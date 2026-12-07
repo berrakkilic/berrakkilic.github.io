@@ -578,7 +578,13 @@ function ProjectModal({ project, onClose }: { project: Project; onClose: () => v
 }
 
 // ─── Nav ─────────────────────────────────────────────────────────────────────
-function Nav() {
+function Nav({
+  animationsEnabled,
+  onAnimationsEnabledChange,
+}: {
+  animationsEnabled: boolean;
+  onAnimationsEnabledChange: (enabled: boolean) => void;
+}) {
   const [menuOpen, setMenuOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const [showHeaderLinks, setShowHeaderLinks] = useState(false);
@@ -662,6 +668,15 @@ function Nav() {
           </ul>
         </nav>
 
+        <label className="site-animation-toggle">
+          <input
+            type="checkbox"
+            checked={animationsEnabled}
+            onChange={(event) => onAnimationsEnabledChange(event.target.checked)}
+          />
+          <span>Animations</span>
+        </label>
+
         <button
           onClick={() => setMenuOpen(!menuOpen)}
           aria-expanded={menuOpen}
@@ -744,7 +759,7 @@ function hamburgerLine(open: boolean, idx: number): React.CSSProperties {
 }
 
 // ─── Hero ─────────────────────────────────────────────────────────────────────
-function Hero() {
+function Hero({ animationsEnabled }: { animationsEnabled: boolean }) {
   return (
     <section
       className="portrait-hero"
@@ -806,7 +821,7 @@ function Hero() {
           </div>
         </div>
 
-        <TreePortrait colour={C.blush} />
+        <TreePortrait colour={C.blush} animationsEnabled={animationsEnabled} />
       </div>
     </section>
   );
@@ -1054,7 +1069,7 @@ function Portfolio() {
       <section
         id="portfolio"
         style={{
-          paddingTop: 96,
+          paddingTop: "clamp(48px, 8vw, 96px)",
           paddingBottom: 96,
           paddingLeft: 24,
           paddingRight: 24,
@@ -1235,14 +1250,19 @@ function Footer() {
 
 // ─── App ──────────────────────────────────────────────────────────────────────
 export default function App() {
+  const [animationsEnabled, setAnimationsEnabled] = useState(true);
+
   return (
-    <div className="portfolio-app">
+    <div className="portfolio-app" data-animations-enabled={animationsEnabled}>
       <a className="skip-link" href="#main-content">
         Skip to main content
       </a>
-      <Nav />
+      <Nav
+        animationsEnabled={animationsEnabled}
+        onAnimationsEnabledChange={setAnimationsEnabled}
+      />
       <main id="main-content" tabIndex={-1}>
-        <Hero />
+        <Hero animationsEnabled={animationsEnabled} />
         <Portfolio />
         <About />
         <CV />

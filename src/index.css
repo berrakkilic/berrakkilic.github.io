@@ -80,6 +80,25 @@ body {
 }
 .nav-link:hover { color: var(--color-rose); }
 
+.site-animation-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  color: var(--color-muted);
+  font-family: var(--font-sans);
+  font-size: 0.75rem;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.site-animation-toggle input {
+  width: 16px;
+  height: 16px;
+  margin: 0;
+  accent-color: var(--color-plum);
+}
+
 .project-modal-close {
   background-color: transparent;
   transition: background-color 0.15s;
@@ -250,9 +269,21 @@ button:focus-visible {
   }
 
   *, *::before, *::after {
-    transition-duration: 0.01ms !important;
-    animation-duration: 0.01ms !important;
+    transition: none !important;
+    animation: none !important;
   }
+}
+
+.portfolio-app[data-animations-enabled="false"] *,
+.portfolio-app[data-animations-enabled="false"] *::before,
+.portfolio-app[data-animations-enabled="false"] *::after {
+  transition: none !important;
+  animation: none !important;
+  scroll-behavior: auto !important;
+}
+
+html:has(.portfolio-app[data-animations-enabled="false"]) {
+  scroll-behavior: auto !important;
 }
 
 .project-actions { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 16px; }
