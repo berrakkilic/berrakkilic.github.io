@@ -579,6 +579,83 @@ html:has(.portfolio-app[data-animations-enabled="false"]) {
 .humblewood-more-note h3 { font-size: 1.25rem; margin-bottom: 10px; }
 .humblewood-more-note p { color: #35252D; font-size: 0.9375rem; line-height: 1.75; margin: 0; }
 
+.impressum {
+  max-width: 1184px;
+  margin: 28px auto 0;
+  font-family: var(--font-sans);
+}
+.impressum__toggle {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 44px;
+  padding: 10px 0;
+  border-top: 1px solid var(--color-border);
+  color: var(--color-plum);
+  font-size: 0.8125rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  cursor: pointer;
+  list-style: none;
+}
+.impressum__toggle::-webkit-details-marker { display: none; }
+.impressum__toggle::after {
+  content: "+";
+  margin-left: auto;
+  color: var(--color-rose);
+  font-size: 1.125rem;
+  font-weight: 400;
+}
+.impressum[open] .impressum__toggle::after { content: "−"; }
+.impressum__toggle-note {
+  color: var(--color-muted);
+  font-size: 0.6875rem;
+  font-weight: 400;
+  letter-spacing: 0.04em;
+  text-transform: none;
+}
+.impressum__content {
+  padding: 24px 28px 28px;
+  border: 1px solid var(--color-border);
+  background: var(--color-blush);
+}
+.impressum__eyebrow {
+  margin: 0 0 8px;
+  color: var(--color-rose);
+  font-size: 0.6875rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+.impressum__title {
+  margin: 0 0 24px;
+  color: var(--color-ink);
+  font-family: var(--font-serif);
+  font-size: 1.5rem;
+  font-weight: 500;
+  letter-spacing: -0.02em;
+}
+.impressum__details {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1.3fr;
+  gap: 24px;
+}
+.impressum__item h3 {
+  margin: 0 0 8px;
+  color: var(--color-muted);
+  font-size: 0.6875rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+.impressum__item p {
+  margin: 0;
+  color: var(--color-ink);
+  font-size: 0.875rem;
+  line-height: 1.75;
+}
+
 @media (max-width: 600px) {
   .project-detail-header { padding: 20px 24px; }
   .project-detail-body { padding: 28px 24px 48px; }
@@ -595,4 +672,6 @@ html:has(.portfolio-app[data-animations-enabled="false"]) {
   .humblewood-screen-tabs { gap: 6px; }
   .humblewood-screen-tabs button { padding: 10px; }
   .humblewood-interface-figure figcaption { padding: 18px; }
+  .impressum__content { padding: 22px; }
+  .impressum__details { grid-template-columns: 1fr; gap: 20px; }
 }

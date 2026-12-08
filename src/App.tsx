@@ -1244,6 +1244,42 @@ function Footer() {
           github.com/berrakkilic
         </a>
       </div>
+      <details className="impressum" id="impressum">
+        <summary className="impressum__toggle">
+          <span>Impressum</span>
+          <span className="impressum__toggle-note">Legal information</span>
+        </summary>
+        <div className="impressum__content">
+          <p className="impressum__eyebrow">Angaben gemäß § 5 DDG</p>
+          <h2 className="impressum__title">Impressum</h2>
+          <div className="impressum__details">
+            <section className="impressum__item" aria-labelledby="impressum-owner">
+              <h3 id="impressum-owner">Anbieterin</h3>
+              <p>
+                Berrak Kilic
+                <br />
+                Sportplatzstraße 1
+                <br />
+                85716 Unterschleißheim
+              </p>
+            </section>
+            <section className="impressum__item" aria-labelledby="impressum-contact">
+              <h3 id="impressum-contact">Kontakt</h3>
+              <p>berrak.klc.edu@gmail.com</p>
+            </section>
+            <section className="impressum__item impressum__item--responsibility" aria-labelledby="impressum-responsibility">
+              <h3 id="impressum-responsibility">Verantwortlich für den Inhalt</h3>
+              <p>
+                Berrak Kilic
+                <br />
+                Sportplatzstraße 1
+                <br />
+                85716 Unterschleißheim
+              </p>
+            </section>
+          </div>
+        </div>
+      </details>
     </footer>
   );
 }
